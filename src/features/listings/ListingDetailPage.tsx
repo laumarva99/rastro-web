@@ -6,6 +6,7 @@ import { OfferForm } from "../offers/OfferForm";
 import { OfferList } from "../offers/OfferList";
 import { useCurrentUser } from "../users/CurrentUserContext";
 import { StatusBadge } from "./StatusBadge";
+import { SellerPanel } from "./SellerPanel";
 import styles from "./ListingDetailPage.module.css";
 
 export function ListingDetailPage() {
@@ -58,12 +59,13 @@ export function ListingDetailPage() {
         </article>
 
         <aside className={styles.side}>
-          {!isSeller &&
-            (listing.status === "AVAILABLE" ? (
-              <OfferForm listingId={listing.id} />
-            ) : (
-              <p className="loading">Este anuncio ya no admite ofertas.</p>
-            ))}
+          {isSeller ? (
+            <SellerPanel listing={listing} />
+          ) : listing.status === "AVAILABLE" ? (
+            <OfferForm listingId={listing.id} />
+          ) : (
+            <p className="loading">Este anuncio ya no admite ofertas.</p>
+          )}
           <OfferList listingId={listing.id} />
         </aside>
       </div>
