@@ -1,21 +1,39 @@
+import { useSearchParams } from "react-router";
 import { useGetListingsQuery } from "../../app/api";
+import type { ListingFilters as Filters } from "../../app/types";
 import { Loading } from "../../components/ui/Loading";
 import { ListingCard } from "./ListingCard";
+import { ListingFilters } from "./ListingFilters";
 
 export function ListingsPage() {
-  const { data: listings = [], isLoading, isError } = useGetListingsQuery({});
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  if (isLoading) {
-    return <Loading text="Cargando anuncios..." />;
-  }
+  // Convierte la URL en un objeto: { category: "Cars", maxPrice: "5000" }
+  const filters: Filters = Object.fromEntries(searchParams);
 
-  if (isError) {
-    return <p className="error">No se han podido cargar los anuncios.</p>;
+  const { data: listings = [], isLoading, isError } = useGetListingsQuery(filters);
+
+  function changeFilter(name: keyof Filters, value: string) {
+    const next = new URLSearchParams(searchParams); 
+    if (value) {
+      next.set(name, value);
+    } else {
+      next.delete(name); 
+    }
+    setSearchParams(next);
   }
 
   return (
     <>
       <h1>Anuncios</h1>
+      <ListingFilters filters={filters} onChange={changeFilter} />
+
+      {isLoading && <Loading text="Cargando anuncios..." />}
+      {isError && <p className="error">No se han podido cargar los anuncios.</p>}
+      {!isLoading && !isError && listings.length === 0 && (
+        <p>No hay anuncios con esos filtros.</p>
+      )}
+
       <div className="grid">
         {listings.map((listing) => (
           <ListingCard key={listing.id} listing={listing} />
