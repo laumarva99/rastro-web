@@ -32,7 +32,15 @@ export const api = createApi({
       query: (listing) => ({ url: "/listings", method: "POST", body: listing }),
       invalidatesTags: ["Listing"],
     }),
+    updatePrice: builder.mutation<Listing, { id: string; price: number }>({
+      query: ({ id, price }) => ({ url: `/listings/${id}`, method: "PATCH", body: { price } }),
+      invalidatesTags: ["Listing"],
+    }),
+    deleteListing: builder.mutation<void, string>({
+      query: (id) => ({ url: `/listings/${id}`, method: "DELETE" }),
+      invalidatesTags: ["Listing"],
+    }),
   }),
 });
 
-export const { useGetListingsQuery, useGetListingQuery, useGetOffersQuery, useCreateOfferMutation, useCreateListingMutation, } = api;
+export const { useGetListingsQuery, useGetListingQuery, useGetOffersQuery, useCreateOfferMutation, useCreateListingMutation, useUpdatePriceMutation, useDeleteListingMutation } = api;
