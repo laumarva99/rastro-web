@@ -22,20 +22,26 @@ export type Listing = ListingSummary & {
   attributes: Record<string, string | number>;
 };
 
-// Un anuncio nuevo: todo menos el id, que lo pone json-server
-export type NewListing = Omit<Listing, "id">;
+// Lo que pide mi POST /listings. El resto lo pone la API
+export type NewListing = Pick<Listing, "title" | "description" | "price" | "category" | "city"> & {
+  sellerId: string;
+};
 
 export type Offer = {
   id: string;
-  listingId: string;
+  listing: { id: string; title: string; price: number }; // mi API copia el anuncio aquí
   amount: number;
   status: OfferStatus;
   createdAt: string;
   buyer: { id: string; name: string };
 };
 
-// json-server guarda lo que le mandes: hay que mandarlo todo
-export type NewOffer = Omit<Offer, "id">;
+// Lo que pide mi POST /offers. El resto lo pone la API
+export type NewOffer = {
+  listingId: string;
+  buyerId: string;
+  amount: number;
+};
 
 // Los filtros del listado. Todos opcionales
 export type ListingFilters = {

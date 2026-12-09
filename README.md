@@ -4,6 +4,10 @@ Web de compraventa de segunda mano hecha con React, TypeScript y Vite.
 Usa Redux Toolkit y RTK Query para los datos, Context para el usuario actual,
 React Router para las páginas y React Hook Form + Zod para publicar.
 
+**Web publicada:** https://rastro-laumarva.netlify.app
+
+**API (Express + MongoDB Atlas, en Render):** https://api-rastro-laumarva.onrender.com/api
+
 ## Cómo arrancarla
 
 1. Instala las dependencias:
