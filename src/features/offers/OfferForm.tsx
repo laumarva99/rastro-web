@@ -25,10 +25,8 @@ export function OfferForm({ listingId }: OfferFormProps) {
     try {
       await createOffer({
         listingId,
+        buyerId: user.id, // solo el id: el nombre lo busca la API
         amount: Number(amount),
-        status: "PENDING",
-        createdAt: new Date().toISOString(),
-        buyer: user,
       }).unwrap();
       setAmount("");
     } catch (e) {

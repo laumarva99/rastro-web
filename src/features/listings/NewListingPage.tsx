@@ -34,11 +34,7 @@ export function NewListingPage() {
     try {
       const created = await createListing({
         ...data,
-        status: "AVAILABLE",
-        views: 0,
-        publishedAt: new Date().toISOString(),
-        seller: user,
-        attributes: {},
+        sellerId: user.id, // solo el id: el nombre lo busca la API
       }).unwrap();
       navigate(`/listings/${created.id}`); 
     } catch (error) {
